@@ -62,7 +62,7 @@ export default function ResumePage() {
   const awards = getEntriesByKind("award");
   // "Director of Marketing, RIT AI Club" for leadership roles; just the name otherwise.
   const activities = getEntriesByKind("involvement").map((e) =>
-    e.group === "leadership" && e.org ? `${e.title}, ${e.org}` : e.title
+    (e.group === "leadership" || e.group === "program") && e.org ? `${e.title}, ${e.org}` : e.title
   );
   const { education } = profile;
   const host = siteHost();

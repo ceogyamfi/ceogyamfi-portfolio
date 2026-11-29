@@ -25,6 +25,7 @@ export const KIND_ORDER: EntryKind[] = [
 export const GROUP_LABELS: Record<InvolvementGroup, string> = {
   campus: "Campus roles",
   leadership: "Leadership",
+  program: "Programs & cohorts",
   organization: "Organizations",
 };
 
@@ -115,7 +116,7 @@ export function groupByYear(list: Entry[]): { year: string; entries: Entry[] }[]
     .map(([year, list]) => ({ year, entries: list }));
 }
 
-/** Converts a YouTube or Loom URL into an embeddable URL. */
+/** Converts a YouTube, Google Drive, or Loom URL into an embeddable URL. */
 export function getVideoEmbedUrl(url: string): string | null {
   try {
     const u = new URL(url);
@@ -123,6 +124,10 @@ export function getVideoEmbedUrl(url: string): string | null {
       const id = u.searchParams.get("v") ?? u.pathname.split("/").pop();
       const t = u.searchParams.get("t")?.replace(/s$/, "");
       return `https://www.youtube-nocookie.com/embed/${id}${t ? `?start=${t}` : ""}`;
+    }
+    if (u.hostname === "drive.google.com") {
+      const id = u.pathname.match(/\/file\/d\/([^/]+)/)?.[1];
+      return id ? `https://drive.google.com/file/d/${id}/preview` : null;
     }
     if (u.hostname.includes("loom.com")) {
       return `https://www.loom.com/embed/${u.pathname.split("/").pop()}`;

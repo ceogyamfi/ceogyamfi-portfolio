@@ -12,11 +12,12 @@ driven by a single content list in `src/content/entries.ts`.
 - [x] 6. Final QA on desktop + mobile, lint, build
 
 ## Content still needed from Emmanuel
-- [ ] Short film: title, year, role details, trailer/video link, stills
+- [x] Short film — The Eternal Flame (Apr 2024), embedded from the filmmaker's shared Drive copy
+- [ ] Film: character name, director/crew credit, logline, stills
 - [ ] Certification dates + credential/verify links (Dale Carnegie, PL-300 when earned)
-- [ ] Dates for McNair Scholars, Last Mile Education Fund, Kozel StartUp Program
-- [ ] Confirm end dates for campus roles (set to May 2026 graduation)
-- [ ] LinkedIn data export (posts → possible "Writing" / "Posts" section)
+- [ ] Dates for McNair Scholars and Last Mile Education Fund
+- [x] Campus role end dates confirmed from LinkedIn (May 2026)
+- [ ] Remaining LinkedIn sections (education/honors/projects/posts)
 - [ ] More photos (events, awards, film stills) for entry pages
 
 ## How to add something new

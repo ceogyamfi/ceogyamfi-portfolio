@@ -11,7 +11,7 @@ export const entries: Entry[] = [
     kind: "work",
     title: "Security Data Analyst",
     org: "Constellation Brands",
-    location: "Hybrid",
+    location: "Rochester, NY · Hybrid",
     start: "2026-08",
     end: "present",
     summary:
@@ -34,16 +34,20 @@ export const entries: Entry[] = [
     kind: "work",
     title: "Project Manager",
     org: "Kenwood University of New York Campus Association, Inc.",
-    location: "Remote",
+    role: "Part-time",
+    location: "Oswego, NY · Remote",
     start: "2026-08",
-    end: "present",
+    end: "2026-11",
     summary:
-      "Leading outreach and operations for the 3rd Annual CNY Real Estate Conference.",
+      "Planned outreach for the 3rd Annual CNY Real Estate Conference and recruited 45 high school attendees.",
     highlights: [
-      "Lead student and university outreach for the 3rd Annual CNY Real Estate Conference, meeting the 45-student high school attendance target through targeted recruitment across Upstate New York.",
-      "Manage registration and outreach operations using Zeffy and Notion, coordinating participant data, logistics requirements, sponsorship outreach, and weekly project status reporting.",
+      "Participated in the planning and outreach for the third annual CNY Real Estate Conference.",
+      "Engaged high school students across Upstate New York, achieving my personal quota of 45 attendees.",
+      "Managed registration and participant data using Zeffy and Notion.",
+      "Documented project progress in Notion, providing regular updates and addressing roadblocks.",
+      "Collaborated with various divisions to support sponsorship outreach and event logistics.",
     ],
-    metrics: [{ value: "45", label: "student attendance target met" }],
+    metrics: [{ value: "45", label: "high school attendees recruited" }],
     tags: ["Project Management", "Notion", "Zeffy", "Outreach"],
   },
   {
@@ -51,7 +55,8 @@ export const entries: Entry[] = [
     kind: "work",
     title: "Data Analyst Intern",
     org: "Constellation Brands",
-    location: "Rochester, NY",
+    role: "Data & Analytics",
+    location: "Rochester, NY · Hybrid",
     start: "2026-05",
     end: "2026-08",
     summary:
@@ -103,19 +108,23 @@ export const entries: Entry[] = [
     tags: ["Research", "Data Collection", "Excel"],
   },
   {
-    slug: "oncall-front-end-engineer",
+    slug: "rit-business-accelerator-oncall",
     kind: "work",
-    title: "Front-End Engineer",
-    org: "OnCall",
-    location: "Rochester, NY",
+    title: "Business Accelerator — OnCall",
+    org: "RIT Business Accelerator Program",
+    role: "Full-time",
+    location: "Rochester, NY · On-site",
     start: "2024-05",
     end: "2024-08",
     summary:
-      "Built the landing page and validated the product for a healthcare staffing startup that won the Ramsey Family Innovation Award.",
+      "Built OnCall, a healthcare staffing startup, in RIT’s Business Accelerator — first-ever winners of the Ramsey Family Innovation Award.",
     highlights: [
-      "Conducted market research to validate solutions for nursing shortages.",
+      "Selected participant in the RIT Business Accelerator Program (renamed the Bernard Kozel StartUp Program), an immersive entrepreneurship and venture-building experience supporting student-led startups through mentorship, funding access, and structured development milestones.",
+      "Worked on a multidisciplinary startup team to build OnCall, a healthcare staffing platform designed to connect nurses with healthcare facilities in real time to address staffing shortages, scheduling inefficiencies, and burnout.",
+      "Contributed to customer discovery, market and competitive research, business model development, and early product strategy for a mobile/web application in the healthcare technology space.",
       "Led development of the landing page using React and Tailwind CSS.",
-      "Proposed and implemented enhancements based on user feedback.",
+      "Collaborated closely with faculty advisors, industry mentors, designers, and engineers to iterate on product features, refine the value proposition, and prepare investor and demo pitches.",
+      "Gained hands-on experience translating real healthcare workforce challenges into a scalable, technology-driven business solution.",
     ],
     tags: ["React", "Tailwind CSS", "Startup", "Healthcare"],
     links: [{ label: "The OnCall story", href: "/archive/oncall" }],
@@ -290,14 +299,16 @@ The demo above is our pitch at the cohort showcase (our segment starts at 1:04:2
 
   // ──────────────────────── Film & creative ───────────────────────
   {
-    slug: "short-film",
+    slug: "the-eternal-flame",
     kind: "film",
-    title: "Short film",
+    title: "The Eternal Flame",
     role: "Actor",
-    summary:
-      "Stepped in front of the camera as an actor in a short film. Title, trailer, and stills coming soon.",
-    status: "Details coming soon",
+    format: "Short film",
+    start: "2024-04",
+    summary: "Acted in The Eternal Flame, a short film completed in spring 2024. Watch the full film here.",
     tags: ["Acting", "Film"],
+    // The filmmaker's portfolio/festival copy, shared as "anyone with the link".
+    video: "https://drive.google.com/file/d/1QLL910Aqm9PB379mctLQ-gt1VJmWES46/view",
     featured: true,
   },
 
@@ -357,7 +368,10 @@ The demo above is our pitch at the cohort showcase (our segment starts at 1:04:2
     kind: "award",
     title: "Bernard Kozel StartUp Program",
     org: "Rochester Institute of Technology",
-    summary: "Selected for the Bernard Kozel StartUp Program.",
+    start: "2024",
+    summary:
+      "Selected for the RIT Business Accelerator Program (since renamed the Bernard Kozel StartUp Program), where our team built OnCall.",
+    links: [{ label: "The accelerator experience", href: "/archive/rit-business-accelerator-oncall" }],
   },
   {
     slug: "rit-presidential-scholarship",
@@ -438,10 +452,18 @@ The demo above is our pitch at the cohort showcase (our segment starts at 1:04:2
     group: "campus",
     title: "Resident Advisor",
     org: "Rochester Institute of Technology",
+    location: "Rochester, NY · On-site",
     start: "2026-01",
     end: "2026-05",
     summary:
       "Managed 30 residents, ran monthly check-ins, and partnered with other RAs on community events.",
+    highlights: [
+      "Managed 30 residents while performing monthly check-ins.",
+      "Collaborated with other RAs to create events for residents throughout the year.",
+      "Encouraged self-advocacy, interpersonal engagement, and inclusivity through one-on-one meetings, educational displays, floor-wide events, and building-wide events.",
+    ],
+    metrics: [{ value: "30", label: "residents supported" }],
+    tags: ["Leadership", "Communication"],
   },
   {
     slug: "ddi-summer-experience-peer-advisor",
@@ -449,10 +471,20 @@ The demo above is our pitch at the cohort showcase (our segment starts at 1:04:2
     group: "campus",
     title: "DDI Summer Experience Peer Advisor",
     org: "Rochester Institute of Technology",
+    role: "Full-time",
+    location: "Rochester, NY · On-site",
     start: "2025-06",
     end: "2025-08",
     summary:
-      "Selected to support RIT’s AES Summer Experience, a readiness program for incoming first-year students.",
+      "Mentored incoming first-year students through RIT’s AES Summer Experience, a readiness program for the college transition.",
+    highlights: [
+      "Selected as a Summer Peer Advisor supporting RIT’s AES Summer Experience, a transitional academic and professional readiness program for incoming first-year students.",
+      "Mentored and advised incoming students on academic expectations, campus resources, time management, and navigating the college transition.",
+      "Served as a point of contact for students, fostering an inclusive, supportive environment that promoted student success and retention.",
+      "Strengthened leadership, communication, and peer-mentorship skills while working in a fast-paced, student-centered environment.",
+    ],
+    tags: ["Mentorship", "Leadership", "Communication"],
+    links: [{ label: "AES Summer Experience 2025 (newsletter)", href: "https://www.rit.edu/aes/newsletter/september-2025/story/aes-summer-experience-2025" }],
   },
   {
     slug: "global-office-assistant",
@@ -460,10 +492,17 @@ The demo above is our pitch at the cohort showcase (our segment starts at 1:04:2
     group: "campus",
     title: "Global Office Assistant",
     org: "Rochester Institute of Technology",
+    role: "Part-time",
     start: "2024-08",
     end: "2026-05",
     summary:
       "First point of contact for international students and visitors — customer service, phone, and email.",
+    highlights: [
+      "Provided excellent customer service as the first point of contact.",
+      "Answered phone calls and responded to emails promptly and professionally.",
+      "Greeted and assisted visitors to the office.",
+      "Performed various clerical tasks to support office operations.",
+    ],
   },
   {
     slug: "foodshare-assistant",
@@ -471,10 +510,19 @@ The demo above is our pitch at the cohort showcase (our segment starts at 1:04:2
     group: "campus",
     title: "FoodShare Assistant",
     org: "Rochester Institute of Technology",
+    role: "Part-time",
     start: "2024-05",
     end: "2026-05",
     summary:
-      "Welcomed and assisted students at RIT FoodShare, liaising between students and staff.",
+      "Supported students at RIT FoodShare — from the food pantry and clothing closet to check-out and outreach.",
+    highlights: [
+      "Welcomed and assisted students at FoodShare, addressing inquiries and concerns professionally.",
+      "Served as a key liaison between students and staff, managing communication across multiple channels.",
+      "Maintained inventory and restocked essential supplies for the food pantry and clothing closet.",
+      "Facilitated the check-out process and tracked student attendance using CampusGroups software.",
+      "Organized donations, stocked shelves, and kept the center clean and well-maintained.",
+      "Supported community outreach by distributing resource information and assisting with events.",
+    ],
   },
   {
     slug: "rit-365-facilitator",
@@ -482,10 +530,24 @@ The demo above is our pitch at the cohort showcase (our segment starts at 1:04:2
     group: "campus",
     title: "RIT 365 Facilitator",
     org: "Rochester Institute of Technology",
+    role: "Part-time",
+    location: "Rochester, NY · On-site",
     start: "2023-08",
     end: "2025-12",
     summary:
-      "Supported RIT’s first-year experience course on transition, personal development, and academic success for 2.5 years.",
+      "Facilitated RIT’s first-year experience course for 2.5 years, including 1:1 coaching for 25 students.",
+    highlights: [
+      "Selected as an RIT 365 Facilitator, supporting RIT’s first-year experience course focused on student transition, personal development, and academic success.",
+      "Facilitated weekly class sessions and guided discussions on goal setting, time management, campus involvement, wellness, and professional growth.",
+      "Served as a mentor and point of contact for first-year students, helping them navigate university resources, build confidence, and establish a strong foundation at RIT.",
+      "Collaborated with faculty instructors and fellow facilitators to deliver structured curriculum content and support student engagement and retention.",
+      "Provided 1:1 academic engagement and coaching for 25 enrolled students.",
+    ],
+    metrics: [
+      { value: "25", label: "students coached 1:1" },
+      { value: "2.5 yrs", label: "facilitating" },
+    ],
+    tags: ["Mentorship", "Facilitation", "Leadership"],
   },
   {
     slug: "student-notetaker",
@@ -493,9 +555,16 @@ The demo above is our pitch at the cohort showcase (our segment starts at 1:04:2
     group: "campus",
     title: "Student Notetaker",
     org: "Rochester Institute of Technology",
+    role: "Part-time",
+    location: "Rochester, NY · On-site",
     start: "2022-12",
     end: "2024-12",
     summary: "Provided accurate notes to support classmates across multiple semesters and courses.",
+    highlights: [
+      "Provided comprehensive and accurate notes to support fellow classmates’ academic success, starting in my first year of studies.",
+      "Captured essential lecture content, key concepts, and insights from discussions across various semesters.",
+    ],
+    tags: ["Active Listening", "Time & Attendance"],
   },
   {
     slug: "rit-ai-club-director-of-marketing",
@@ -507,6 +576,25 @@ The demo above is our pitch at the cohort showcase (our segment starts at 1:04:2
     end: "2025-06",
     summary:
       "Ran marketing for club events and workshops, designed promotional materials, and built partnerships with other clubs.",
+  },
+  {
+    slug: "bvcc-entrepreneurship-cohort",
+    kind: "involvement",
+    group: "program",
+    title: "Entrepreneurship Cohort Member",
+    org: "Black Venture Capital Consortium (BVCC)",
+    location: "Remote",
+    start: "2026-09",
+    end: "2026-11",
+    summary:
+      "Customer discovery, market research, and venture feasibility work alongside industry professionals.",
+    highlights: [
+      "Engaged in customer discovery methodologies to identify and validate promising business opportunities.",
+      "Conducted thorough market and customer research to analyze consumer needs and pain points.",
+      "Collaborated with industry professionals and cross-functional teams to develop innovative startup concepts.",
+      "Applied entrepreneurial thinking and business strategy to evaluate venture feasibility.",
+    ],
+    tags: ["Entrepreneurship", "Business Development", "Customer Discovery"],
   },
   {
     slug: "sois-advisory-board",

@@ -11,9 +11,10 @@ export default function FilmSection() {
   const embed = film.video ? getVideoEmbedUrl(film.video) : null;
 
   const details = [
+    { label: "Title", value: film.title },
     { label: "Role", value: film.role },
-    { label: "Format", value: film.title },
-    { label: "Year", value: formatRange(film) || "TBA" },
+    { label: "Format", value: film.format },
+    { label: "Released", value: formatRange(film) },
   ].filter((d) => d.value);
 
   return (
@@ -42,7 +43,7 @@ export default function FilmSection() {
               </div>
             )}
             <p className="border-t border-zinc-100 px-5 py-3.5 text-center text-xs text-zinc-500">
-              Every project is a story. This one was told on camera.
+              {embed ? `${film.title} — full film` : "Every project is a story. This one was told on camera."}
             </p>
           </div>
         </div>
@@ -66,7 +67,7 @@ export default function FilmSection() {
             {film.status && <Tag tone="teal">{film.status}</Tag>}
             {hasPage(film) && (
               <ButtonLink href={`/archive/${film.slug}`} variant="ghost">
-                Behind the scenes ↗
+                Film page ↗
               </ButtonLink>
             )}
           </div>

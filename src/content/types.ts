@@ -17,7 +17,7 @@ export type EntryKind =
   | "involvement";
 
 /** Sub-grouping for `involvement` entries. */
-export type InvolvementGroup = "campus" | "leadership" | "organization";
+export type InvolvementGroup = "campus" | "leadership" | "program" | "organization";
 
 export interface EntryLink {
   label: string;
@@ -55,8 +55,10 @@ export interface Entry {
   links?: EntryLink[];
   /** Path under /public, e.g. "/briefd.png". */
   image?: string;
-  /** YouTube or Loom URL; embedded on the entry's page. */
+  /** YouTube, Google Drive, or Loom URL; embedded on the entry's page. */
   video?: string;
+  /** Medium or format, e.g. "Short film". Shown in the film section. */
+  format?: string;
   /** Short status badge, e.g. "In progress". */
   status?: string;
   /** Surfaces the entry in the home page highlights. */
