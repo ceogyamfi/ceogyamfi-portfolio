@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -7,11 +7,18 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { profile } from "@/content/profile";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
+// Fonts are self-hosted (OFL-1.1, see src/app/fonts) so builds never depend on
+// fetching from Google Fonts at build time.
+const inter = localFont({
+  src: "./fonts/InterVariable.woff2",
+  variable: "--font-sans",
+  weight: "100 900",
+  display: "swap",
+});
+const mono = localFont({
+  src: "./fonts/JetBrainsMonoVariable.woff2",
   variable: "--font-mono",
-  weight: ["400", "500"],
+  weight: "100 800",
   display: "swap",
 });
 
