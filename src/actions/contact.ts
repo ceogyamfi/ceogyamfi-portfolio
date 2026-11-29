@@ -34,13 +34,18 @@ export async function submitContactForm(
 
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
-    await resend.emails.send({
+    // Resend reports API failures in the return value rather than throwing.
+    const { error } = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL!,
       to: process.env.RESEND_TO_EMAIL!,
       replyTo: email,
       subject: `[Portfolio] ${subject}`,
       text: `From: ${name} <${email}>\n\n${body}`,
     });
+    if (error) {
+      console.error("Resend error:", error);
+      return { success: false, error: "Failed to send message. Please try again." };
+    }
     return { success: true, data: undefined };
   } catch {
     return { success: false, error: "Failed to send message. Please try again." };

@@ -1,13 +1,15 @@
 "use client";
 
 import { useFormState, useFormStatus } from "react-dom";
+import { Check } from "lucide-react";
 import { submitContactForm } from "@/actions/contact";
 import type { ActionResult } from "@/types";
 
 const initialState: ActionResult = { success: false, error: "" };
 
 const inputClass =
-  "w-full px-4 py-2.5 rounded-xl text-sm glass focus:outline-none transition-all duration-200 focus:border-accent";
+  "w-full rounded-[10px] border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20";
+const labelClass = "mb-1.5 block text-xs font-medium text-zinc-600";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -15,14 +17,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="w-full py-3 rounded-xl text-sm font-medium transition-all duration-200 hover:scale-[1.01] disabled:opacity-50 disabled:scale-100"
-      style={{
-        background: "linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%)",
-        color: "#fff",
-        boxShadow: "0 0 20px var(--accent-glow)",
-        fontFamily: "var(--font-display)",
-        fontWeight: 600,
-      }}
+      className="w-full rounded-[10px] bg-blue-500 py-3.5 text-[13px] font-medium text-white transition-colors hover:bg-blue-600 disabled:opacity-60"
     >
       {pending ? "Sending…" : "Send message"}
     </button>
@@ -34,49 +29,38 @@ export default function ContactForm() {
 
   if (state.success) {
     return (
-      <div className="glass rounded-2xl p-8 text-center">
-        <div
-          className="text-2xl font-700 mb-2"
-          style={{ fontFamily: "var(--font-display)", fontWeight: 700 }}
-        >
-          Message sent ✦
-        </div>
-        <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>
-          Thanks for reaching out — I&apos;ll get back to you soon.
-        </p>
+      <div className="py-10 text-center" role="status">
+        <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+          <Check size={22} aria-hidden />
+        </span>
+        <p className="mt-4 text-xl font-semibold tracking-[-0.03em]">Message sent.</p>
+        <p className="mt-2 text-sm text-zinc-500">Thanks for reaching out — I’ll get back to you soon.</p>
       </div>
     );
   }
 
   return (
     <form action={action} className="space-y-4">
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="block text-xs font-medium mb-1.5" style={{ color: "var(--muted-foreground)" }}>Name</label>
-          <input id="contact-name" name="name" type="text" required className={inputClass} style={{ color: "var(--foreground)" }} />
+          <label htmlFor="contact-name" className={labelClass}>Name</label>
+          <input id="contact-name" name="name" type="text" autoComplete="name" required className={inputClass} />
         </div>
         <div>
-          <label htmlFor="contact-email" className="block text-xs font-medium mb-1.5" style={{ color: "var(--muted-foreground)" }}>Email</label>
-          <input id="contact-email" name="email" type="email" required className={inputClass} style={{ color: "var(--foreground)" }} />
+          <label htmlFor="contact-email" className={labelClass}>Email</label>
+          <input id="contact-email" name="email" type="email" autoComplete="email" required className={inputClass} />
         </div>
       </div>
       <div>
-        <label htmlFor="contact-subject" className="block text-xs font-medium mb-1.5" style={{ color: "var(--muted-foreground)" }}>Subject</label>
-        <input id="contact-subject" name="subject" type="text" required className={inputClass} style={{ color: "var(--foreground)" }} />
+        <label htmlFor="contact-subject" className={labelClass}>Subject</label>
+        <input id="contact-subject" name="subject" type="text" required className={inputClass} />
       </div>
       <div>
-        <label htmlFor="contact-body" className="block text-xs font-medium mb-1.5" style={{ color: "var(--muted-foreground)" }}>Message</label>
-        <textarea
-          id="contact-body"
-          name="body"
-          rows={5}
-          required
-          className={`${inputClass} resize-none`}
-          style={{ color: "var(--foreground)" }}
-        />
+        <label htmlFor="contact-body" className={labelClass}>Message</label>
+        <textarea id="contact-body" name="body" rows={6} required className={`${inputClass} resize-none`} />
       </div>
       {!state.success && state.error && (
-        <p className="text-red-400 text-sm">{state.error}</p>
+        <p className="text-sm text-red-600" role="alert">{state.error}</p>
       )}
       <SubmitButton />
     </form>

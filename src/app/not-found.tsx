@@ -1,29 +1,22 @@
-import Link from "next/link";
+import Container from "@/components/ui/Container";
+import Eyebrow from "@/components/ui/Eyebrow";
+import ButtonLink from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-32 text-center">
-      <p
-        className="text-8xl font-800 text-gradient mb-4"
-        style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
-      >
-        404
-      </p>
-      <p className="text-sm mb-8" style={{ color: "var(--muted-foreground)" }}>
-        This page doesn&apos;t exist.
-      </p>
-      <Link
-        href="/"
-        className="inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-medium transition-all hover:scale-[1.02]"
-        style={{
-          background: "linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%)",
-          color: "#fff",
-          fontFamily: "var(--font-display)",
-          fontWeight: 600,
-        }}
-      >
-        Go home
-      </Link>
-    </div>
+    <Container className="py-32 text-center">
+      <Eyebrow>Error 404</Eyebrow>
+      <h1 className="mt-4 text-[44px] font-semibold leading-[1.05] tracking-display sm:text-[58px]">
+        Nothing here.
+        <br />
+        <span className="text-zinc-500">Let’s get you back.</span>
+      </h1>
+      <div className="mt-10 flex justify-center gap-4">
+        <ButtonLink href="/">Go home</ButtonLink>
+        <ButtonLink href="/archive" variant="outline">
+          Browse the archive
+        </ButtonLink>
+      </div>
+    </Container>
   );
 }

@@ -1,23 +1,26 @@
-# Current Task: Initial scaffold complete
+# Portfolio redesign — "everything Emmanuel Boakye"
+
+Light, neutral design (Inter + JetBrains Mono, zinc palette, blue CTAs, teal accents),
+driven by a single content list in `src/content/entries.ts`.
 
 ## Plan
-- [x] Phase 1: Next.js 14 app + all deps + base config
-- [x] Phase 2: Prisma schema (Project, BlogPost, Message) + seed
-- [x] Phase 3: NextAuth admin auth (credentials + bcrypt)
-- [x] Phase 4: Public pages (home, projects, blog, contact)
-- [x] Phase 5: Contact server action (Zod + Prisma + Resend)
-- [x] Phase 6: Admin CMS (CRUD for projects, blog, messages)
-- [x] Phase 7: Polish (loading, error, not-found, sitemap, robots)
+- [x] 1. Design system + layout shell (tokens, fonts, nav, footer)
+- [x] 2. Content model (`src/content/types.ts`, `entries.ts`, `profile.ts`) filled from résumé + old site
+- [x] 3. Home page (hero, featured story, router, numbered sections 01–06, contact CTA)
+- [x] 4. Archive (`/archive`, filter by type, grouped by year) + entry pages (`/archive/[slug]`)
+- [ ] 5. `/resume` printable page, remove unused Prisma/NextAuth/bcrypt + `.env.example` cleanup, README
+- [ ] 6. Final QA on desktop + mobile, lint, build
 
-## Next Steps
-- [ ] Set up NeonDB and fill in `.env.local`
-- [ ] Run `npx prisma migrate dev --name init`
-- [ ] Run `npx prisma db seed`
-- [ ] Verify dev server at http://localhost:3000
-- [ ] Set `ADMIN_PASSWORD_HASH` using bcryptjs
-- [ ] Configure Resend API key and email addresses
-- [ ] Deploy to Vercel
+## Content still needed from Emmanuel
+- [ ] Short film: title, year, role details, trailer/video link, stills
+- [ ] Certification dates + credential/verify links (Dale Carnegie, PL-300 when earned)
+- [ ] Dates for McNair Scholars, Last Mile Education Fund, Kozel StartUp Program
+- [ ] Confirm end dates for campus roles (set to May 2026 graduation)
+- [ ] LinkedIn data export (posts → possible "Writing" / "Posts" section)
+- [ ] Updated résumé link (nav/hero currently use the existing Google Drive link)
+- [ ] More photos (events, awards, film stills) for entry pages
 
-## Review
-- What worked: clean phased scaffold, full-stack coverage in one session
-- What to improve: consider adding image upload via Cloudinary or similar
+## How to add something new
+Add one object to `src/content/entries.ts` (see `src/content/types.ts`). It appears on the
+home page section for its `kind`, in the archive, and gets its own page if it has
+`highlights`, `body`, or `video`.
