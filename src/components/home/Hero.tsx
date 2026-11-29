@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import ButtonLink from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 import { profile } from "@/content/profile";
@@ -45,7 +45,7 @@ export default function Hero() {
             See my work <ArrowDown size={15} />
           </ButtonLink>
           <ButtonLink href={profile.resumeUrl} variant="ghost">
-            Download résumé <ArrowUpRight size={15} />
+            View résumé <ArrowRight size={15} />
           </ButtonLink>
         </div>
         <ul className="mt-8 flex items-center justify-center gap-5 text-[12px] text-zinc-500 lg:justify-start">

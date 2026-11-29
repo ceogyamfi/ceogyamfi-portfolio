@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Emmanuel Boakye — portfolio
 
-## Getting Started
+A running, digital résumé: every role, project, award, press mention, film credit,
+certification, and community involvement in one place.
 
-First, run the development server:
+Built with **Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**, deployed on **Vercel**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Pages
+
+| Route | What it is |
+| --- | --- |
+| `/` | Hero, featured story, and sections 01–06 (experience, projects, recognition, film, involvement, certifications) |
+| `/archive` | Everything, grouped by year, filterable by type (`/archive?type=award`) |
+| `/archive/[slug]` | The story behind one entry — highlights, metrics, media, links |
+| `/resume` | Printable résumé generated from the same content (Print → Save as PDF, fits 2 letter pages) |
+| `/about` | Longer bio, education, skills, interests |
+| `/contact` | Contact form (emails via Resend) |
+
+Old `/projects` and `/projects/[slug]` URLs redirect to the archive.
+
+## Editing content
+
+All content lives in `src/content/` — there is no database or CMS.
+
+- **`entries.ts`** — the list of everything. Add one object to add something new.
+- **`profile.ts`** — name, headline, bio, status pill, socials, education, skills.
+- **`types.ts`** — the documented shape of an entry.
+
+```ts
+{
+  slug: "my-new-award",            // page lives at /archive/my-new-award
+  kind: "award",                   // work | project | award | press | film | certification | involvement
+  title: "Some Award",
+  org: "Who gave it",
+  start: "2026-11",                // "YYYY-MM" or "YYYY"; omit if unknown
+  summary: "One or two sentences.",
+  highlights: ["Talking point 1"], // optional — gives the entry its own page
+  links: [{ label: "Read more", href: "https://…" }],
+  featured: true,                  // optional — surfaces it on the home page
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A new entry automatically appears in its home page section, in the archive, on the
+résumé (work, featured projects, certifications, awards, involvement), and — if it has
+`highlights`, `body` (Markdown/MDX), or `video` — on its own page. Images go in `public/`
+and are referenced as `image: "/file.png"`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Running locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+cp .env.example .env.local   # fill in the Resend values to test the contact form
+npm run dev                  # http://localhost:3000
+```
 
-## Learn More
+Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Name | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public URL, used for metadata, `sitemap.xml`, `robots.txt`, and the résumé header |
+| `RESEND_API_KEY` | Resend API key for the contact form |
+| `RESEND_FROM_EMAIL` | Sender address on a domain verified in Resend |
+| `RESEND_TO_EMAIL` | Where contact messages are delivered |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Set these in the Vercel project settings for production.
 
-## Deploy on Vercel
+## Design
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Light and neutral: off-white canvas, white cards with hairline zinc borders, Inter for text,
+JetBrains Mono for small numbered labels (`01 / EXPERIENCE`), blue for primary actions, teal
+for small accents. Shared UI lives in `src/components/ui/`; entry displays in
+`src/components/entries/`; home sections in `src/components/home/`.

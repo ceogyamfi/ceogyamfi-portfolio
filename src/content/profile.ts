@@ -16,8 +16,11 @@ export const profile = {
   location: "Open to relocation",
   /** The entry spotlighted under the hero, with a grey second line for its heading. */
   featured: { slug: "planogramiq", tagline: "An AI agent for retail." },
-  resumeUrl:
-    "https://drive.google.com/file/d/1tFHLtxUytjfKjjY-9QSYvTcX62Hd2Jm5/view?usp=sharing",
+  /** Printable résumé generated from the content in this folder. */
+  resumeUrl: "/resume",
+  /** Summary paragraph at the top of the résumé. */
+  summary:
+    "Data Analyst with experience building BI, reporting, automation, and operational tracking solutions across enterprise environments. Skilled in SQL, Power BI, Python, Excel, and Microsoft Fabric, with experience translating business requirements into scalable dashboards, data models, KPIs, and decision-support tools.",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/gyamfiboakye/" },
     { label: "GitHub", href: "https://github.com/ceogyamfi" },

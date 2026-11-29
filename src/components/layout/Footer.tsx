@@ -11,7 +11,7 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="mt-24">
+    <footer className="mt-24 print:hidden">
       <Container>
         <div className="flex flex-col gap-6 border-t border-zinc-200 py-10 sm:flex-row sm:items-center sm:justify-between">
           <div>

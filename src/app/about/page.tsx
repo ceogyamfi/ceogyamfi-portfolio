@@ -34,7 +34,7 @@ export default function AboutPage() {
               See everything I’ve done <ArrowUpRight size={15} />
             </ButtonLink>
             <ButtonLink href={profile.resumeUrl} variant="ghost">
-              Download résumé <ArrowUpRight size={15} />
+              View résumé <ArrowUpRight size={15} />
             </ButtonLink>
           </div>
         </div>

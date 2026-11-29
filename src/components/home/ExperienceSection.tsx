@@ -19,7 +19,7 @@ export default function ExperienceSection() {
         description="From enterprise BI to startup landing pages — the roles, and the results behind them."
         action={
           <ButtonLink href={profile.resumeUrl} variant="ghost">
-            Download résumé ↗
+            View résumé →
           </ButtonLink>
         }
       />
