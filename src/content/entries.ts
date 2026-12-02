@@ -47,6 +47,10 @@ export const entries: Entry[] = [
       "Documented project progress in Notion, providing regular updates and addressing roadblocks.",
       "Collaborated with various divisions to support sponsorship outreach and event logistics.",
     ],
+    resumeHighlights: [
+      "Led student and university outreach for the 3rd Annual CNY Real Estate Conference, meeting my 45-attendee high school recruitment quota across Upstate New York.",
+      "Managed registration and project reporting in Zeffy and Notion, coordinating participant data, sponsorship outreach, and event logistics.",
+    ],
     metrics: [{ value: "45", label: "high school attendees recruited" }],
     tags: ["Project Management", "Notion", "Zeffy", "Outreach"],
   },
@@ -126,6 +130,11 @@ export const entries: Entry[] = [
       "Collaborated closely with faculty advisors, industry mentors, designers, and engineers to iterate on product features, refine the value proposition, and prepare investor and demo pitches.",
       "Gained hands-on experience translating real healthcare workforce challenges into a scalable, technology-driven business solution.",
     ],
+    resumeHighlights: [
+      "Built OnCall, a healthcare staffing platform connecting nurses with facilities in real time, in the RIT Business Accelerator (now the Bernard Kozel StartUp Program).",
+      "Contributed to customer discovery, market and competitive research, and business model development; led development of the landing page in React and Tailwind CSS.",
+      "Prepared investor and demo pitches with faculty advisors and industry mentors; the team became the first-ever winners of the Ramsey Family Innovation Award.",
+    ],
     tags: ["React", "Tailwind CSS", "Startup", "Healthcare"],
     links: [{ label: "The OnCall story", href: "/archive/oncall" }],
   },
@@ -184,13 +193,16 @@ export const entries: Entry[] = [
     title: "brief’d",
     role: "Builder",
     start: "2026-01",
+    archived: true,
     summary:
-      "An AI-powered company research hub that turns news, culture signals, and leadership profiles into interview prep.",
-    body: `## Overview
+      "An unfinished AI-powered company research hub meant to turn news, culture signals, and leadership profiles into interview prep.",
+    body: `> **Archived.** I shelved brief'd before finishing it. This is what I designed and started building.
 
-brief'd is a company research tool built for job seekers who want to walk into interviews prepared. Instead of spending hours across LinkedIn, Glassdoor, Reddit, and Google News, brief'd pulls it all together in one place and uses Claude to synthesize it into clear, actionable intelligence.
+## Overview
 
-## What it does
+brief'd is a company research tool for job seekers who want to walk into interviews prepared. Instead of spending hours across LinkedIn, Glassdoor, Reddit, and Google News, brief'd pulls it all together in one place and uses Claude to synthesize it into clear, actionable intelligence.
+
+## What it was designed to do
 
 - Aggregates real-time data from RSS feeds, Reddit, LinkedIn, and Glassdoor
 - Synthesizes everything via the Anthropic API into a readable brief
@@ -212,13 +224,16 @@ React · Node.js · Express · Anthropic API · Tailwind CSS · Railway · Verce
     title: "Aurae",
     role: "Builder",
     start: "2025-06",
+    archived: true,
     summary:
-      "A full-stack e-commerce app with product browsing, cart management, and end-to-end Stripe checkout.",
-    body: `## Overview
+      "An unfinished full-stack e-commerce app — product browsing, cart management, and a Stripe checkout flow.",
+    body: `> **Archived.** I shelved Aurae before finishing it. This is what I designed and started building.
 
-Aurae is a modern e-commerce experience built from scratch. The focus was on crafting a polished, animated storefront with a real payment flow and a solid backend.
+## Overview
 
-## Features
+Aurae is a modern e-commerce experience I started building from scratch. The focus was on crafting a polished, animated storefront with a real payment flow and a solid backend.
+
+## Planned features
 
 - Product browsing with real-time inventory via Supabase
 - Cart management with Zustand for global state
@@ -295,6 +310,70 @@ The demo above is our pitch at the cohort showcase (our segment starts at 1:04:2
     links: [{ label: "Live site", href: "https://oncall.health/OnCall" }],
     image: "/oncalllanding.png",
     video: "https://www.youtube.com/watch?v=LbvdiUrGbg0&t=3860",
+  },
+
+  // ───────────────────────────── Games ────────────────────────────
+  {
+    slug: "boxception",
+    kind: "game",
+    title: "Boxception",
+    org: "Kojo Productions",
+    role: "Developer",
+    start: "2026-10",
+    status: "Live on Roblox",
+    summary:
+      "A Roblox puzzle game about pushing boxes into boxes into boxes — including a room that sits inside itself.",
+    highlights: [
+      "Designed a puzzle progression where every level teaches one new idea: pushing crates onto goals, walking inside a box and out the other side, feeding “hungry” boxes, and stepping into a room that contains itself.",
+      "Built a Twins mode — two characters, one swap key.",
+      "Built a 2–4 player co-op mode where every player is needed to solve the puzzle, with turn-based or free-for-all play and shareable table codes.",
+      "Added a Daily Box (one new puzzle a day, the same for everyone), par-based stars, free clues, and a daily hint.",
+      "Built a cosmetics shop with an earnable in-game currency (Cubits) and a new shelf every Monday.",
+      "Supports keyboard (arrows/WASD, undo, restart, hint) and swipe controls on mobile.",
+    ],
+    metrics: [
+      { value: "3,500+", label: "visits" },
+      { value: "75", label: "favorites" },
+      { value: "2–4", label: "player co-op" },
+    ],
+    tags: ["Roblox", "Luau", "Game Design", "Puzzle"],
+    links: [{ label: "Play on Roblox", href: "https://www.roblox.com/games/123592326090807/Boxception" }],
+    image: "/games/boxception-1.webp",
+    gallery: [
+      "/games/boxception-2.webp",
+      "/games/boxception-3.webp",
+      "/games/boxception-4.webp",
+      "/games/boxception-5.webp",
+    ],
+    featured: true,
+  },
+  {
+    slug: "cork-carnival",
+    kind: "game",
+    title: "Cork Carnival",
+    org: "Kojo Productions",
+    role: "Developer",
+    start: "2026-11",
+    status: "Live on Roblox",
+    summary:
+      "A first-person Roblox carnival booth: aim a toy cork gun at fairground targets and chase the top score.",
+    highlights: [
+      "Built three carnival games: a Shooting Gallery (three 30-second rounds that speed up), Shoot Out the Star (clear a paper star with a limited magazine), and Balloon Darts (four timed challenges that change every game).",
+      "Designed a randomized target set — ducks, bullseyes, spinning stars, pop-up bottles, a bonus wheel, a fast comet, and a red X to avoid — with streak bonuses for chained hits.",
+      "Added Easy, Medium, and Hard difficulty (×1, ×1.5, ×2 scoring) with faster targets, sight sway, and pellet drop at higher levels.",
+      "Built customization (toy gun, skin, dart, crosshair, color theme) with saved best scores and loadouts, badges, and a Top Shots leaderboard.",
+      "Supports mouse on PC and touch on phones and tablets.",
+    ],
+    metrics: [
+      { value: "960+", label: "visits" },
+      { value: "3", label: "carnival games" },
+      { value: "3", label: "difficulty levels" },
+    ],
+    tags: ["Roblox", "Luau", "Game Design", "Minigames"],
+    links: [{ label: "Play on Roblox", href: "https://www.roblox.com/games/114257577631623/Cork-Carnival" }],
+    image: "/games/cork-carnival-1.webp",
+    gallery: ["/games/cork-carnival-2.webp", "/games/cork-carnival-3.webp"],
+    featured: true,
   },
 
   // ──────────────────────── Film & creative ───────────────────────

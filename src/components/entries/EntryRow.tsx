@@ -43,8 +43,9 @@ export default function EntryRow({
         <div className="flex items-start gap-3">
           {showKind && <KindIcon kind={entry.kind} size="sm" className="mt-0.5 hidden md:inline-flex" />}
           <div className="min-w-0">
-            <h3 className="text-[15px] font-medium leading-6 tracking-[-0.01em] text-zinc-900 group-hover:text-blue-600">
+            <h3 className="flex flex-wrap items-center gap-2 text-[15px] font-medium leading-6 tracking-[-0.01em] text-zinc-900 group-hover:text-blue-600">
               {entry.title}
+              {entry.archived && <Tag>Archived</Tag>}
             </h3>
             {subtitle && <p className="text-[13px] leading-5 text-zinc-500">{subtitle}</p>}
             {showSummary && (

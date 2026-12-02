@@ -10,7 +10,7 @@ export default function CertificationsSection() {
   return (
     <Section id="certifications">
       <SectionHeading
-        index="06"
+        index="07"
         eyebrow="Certifications"
         title={["Always learning.", "Credentials, earned and in progress."]}
       />

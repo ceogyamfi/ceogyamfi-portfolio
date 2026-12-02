@@ -4,6 +4,7 @@ import type { Entry, EntryKind, InvolvementGroup } from "@/content/types";
 export const KIND_LABELS: Record<EntryKind, { singular: string; plural: string }> = {
   work: { singular: "Experience", plural: "Experience" },
   project: { singular: "Project", plural: "Projects" },
+  game: { singular: "Game", plural: "Games" },
   award: { singular: "Award", plural: "Awards" },
   press: { singular: "Press", plural: "Press" },
   film: { singular: "Film", plural: "Film & creative" },
@@ -15,6 +16,7 @@ export const KIND_LABELS: Record<EntryKind, { singular: string; plural: string }
 export const KIND_ORDER: EntryKind[] = [
   "work",
   "project",
+  "game",
   "award",
   "press",
   "film",

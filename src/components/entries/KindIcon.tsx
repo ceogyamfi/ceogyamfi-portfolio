@@ -2,6 +2,7 @@ import {
   BadgeCheck,
   Briefcase,
   Clapperboard,
+  Gamepad2,
   Layers,
   Newspaper,
   Trophy,
@@ -14,6 +15,7 @@ import { cn } from "@/lib/utils";
 export const KIND_ICONS: Record<EntryKind, LucideIcon> = {
   work: Briefcase,
   project: Layers,
+  game: Gamepad2,
   award: Trophy,
   press: Newspaper,
   film: Clapperboard,

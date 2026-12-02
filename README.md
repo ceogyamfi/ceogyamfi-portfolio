@@ -29,7 +29,7 @@ All content lives in `src/content/` — there is no database or CMS.
 ```ts
 {
   slug: "my-new-award",            // page lives at /archive/my-new-award
-  kind: "award",                   // work | project | award | press | film | certification | involvement
+  kind: "award",                   // work | project | game | award | press | film | certification | involvement
   title: "Some Award",
   org: "Who gave it",
   start: "2026-11",                // "YYYY-MM" or "YYYY"; omit if unknown
@@ -37,6 +37,9 @@ All content lives in `src/content/` — there is no database or CMS.
   highlights: ["Talking point 1"], // optional — gives the entry its own page
   links: [{ label: "Read more", href: "https://…" }],
   featured: true,                  // optional — surfaces it on the home page
+  archived: true,                  // optional — unfinished work, shown apart from active work
+  resumeHighlights: ["…"],         // optional — tighter bullets for /resume
+  gallery: ["/games/shot-2.webp"], // optional — extra images on the entry page
 }
 ```
 

@@ -15,7 +15,7 @@ export default function RecognitionSection() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
         <div>
           <SectionHeading
-            index="03"
+            index="04"
             eyebrow="Recognition"
             title={["Awards, honors,", "and press."]}
           />

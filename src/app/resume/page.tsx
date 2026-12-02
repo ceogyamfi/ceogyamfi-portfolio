@@ -40,9 +40,9 @@ function ResumeItem({ entry, heading }: { entry: Entry; heading?: string }) {
         <p className="text-[12px] italic text-zinc-700">{heading ? entry.role : entry.title}</p>
         {range && <p className="text-[11px] italic text-zinc-600">{range}</p>}
       </div>
-      {entry.highlights && (
+      {(entry.resumeHighlights ?? entry.highlights) && (
         <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[11.5px] leading-[1.5] text-zinc-800 marker:text-zinc-400">
-          {entry.highlights.map((h) => (
+          {(entry.resumeHighlights ?? entry.highlights)!.map((h) => (
             <li key={h}>{h}</li>
           ))}
         </ul>
@@ -56,8 +56,12 @@ export default function ResumePage() {
   // Featured projects, skipping ones already covered under a job (e.g. PlanogramIQ).
   const workOrgs = new Set(work.map((w) => w.org));
   const projects = getEntriesByKind("project").filter(
-    (p) => p.featured && p.highlights && !(p.org && workOrgs.has(p.org))
+    (p) => p.featured && !p.archived && p.highlights && !(p.org && workOrgs.has(p.org))
   );
+  // Games get a single summary line each to keep the résumé to two pages.
+  const games = getEntriesByKind("game")
+    .filter((g) => g.featured && !g.archived)
+    .map((g) => ({ ...g, resumeHighlights: [g.summary] }));
   const certs = getEntriesByKind("certification");
   const awards = getEntriesByKind("award");
   // "Director of Marketing, RIT AI Club" for leadership roles; just the name otherwise.
@@ -105,12 +109,16 @@ export default function ResumePage() {
           ))}
         </ResumeSection>
 
-        {projects.length > 0 && (
+        {projects.length + games.length > 0 && (
           <ResumeSection title="Projects">
-            {projects.map((e) => (
+            {[...projects, ...games].map((e) => (
               <ResumeItem
                 key={e.slug}
-                entry={{ ...e, location: e.links?.[0]?.label ?? e.location, role: e.org }}
+                entry={{
+                  ...e,
+                  location: e.kind === "game" ? "Roblox" : (e.links?.[0]?.label ?? e.location),
+                  role: e.org,
+                }}
                 heading={e.title}
               />
             ))}

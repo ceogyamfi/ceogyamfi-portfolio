@@ -37,7 +37,7 @@ export default function InvolvementSection() {
   return (
     <Section id="involvement">
       <SectionHeading
-        index="05"
+        index="06"
         eyebrow="Involvement"
         title={["Campus and community.", "Showing up for people."]}
         description="Years of supporting students at RIT, plus the programs and communities that shaped me."

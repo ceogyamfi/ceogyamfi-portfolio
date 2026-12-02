@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Briefcase, Clapperboard, Layers, Archive } from "lucide-react";
+import { entries } from "@/content/entries";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Tag from "@/components/ui/Tag";
 import { countsByKind, getEntry } from "@/lib/content";
@@ -7,7 +8,7 @@ import { profile } from "@/content/profile";
 
 const routes = [
   { icon: Briefcase, title: "I’m hiring", hint: "See experience and results", href: "#experience" },
-  { icon: Layers, title: "I want to see what you’ve built", hint: "Browse projects", href: "#projects" },
+  { icon: Layers, title: "I want to see what you’ve built", hint: "Projects and games", href: "#projects" },
   { icon: Clapperboard, title: "I’m here for the film", hint: "Film & creative work", href: "#film" },
   { icon: Archive, title: "I want the full record", hint: "Open the archive", href: "/archive" },
 ];
@@ -17,7 +18,10 @@ export default function Highlights() {
   const counts = countsByKind();
   const stats = [
     { value: counts.work, label: "Roles" },
-    { value: counts.project, label: "Projects" },
+    {
+      value: entries.filter((e) => (e.kind === "project" || e.kind === "game") && !e.archived).length,
+      label: "Projects & games shipped",
+    },
     { value: counts.award, label: "Awards & honors" },
     { value: counts.involvement, label: "Campus & community" },
   ];

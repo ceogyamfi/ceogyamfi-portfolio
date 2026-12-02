@@ -77,13 +77,18 @@ export default async function EntryPage({ params }: { params: { slug: string } }
             {entry.title}
           </h1>
 
-          {(meta.length > 0 || entry.status) && (
+          {(meta.length > 0 || entry.status || entry.archived) && (
             <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-zinc-500">
               {meta.map(({ icon: Icon, text }) => (
                 <li key={text} className="inline-flex items-center gap-1.5">
                   <Icon size={14} strokeWidth={1.75} aria-hidden /> {text}
                 </li>
               ))}
+              {entry.archived && (
+                <li>
+                  <Tag>Archived · unfinished</Tag>
+                </li>
+              )}
               {entry.status && (
                 <li>
                   <Tag tone="teal">{entry.status}</Tag>
@@ -126,7 +131,9 @@ export default async function EntryPage({ params }: { params: { slug: string } }
           )}
 
           {entry.image && (
-            <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50">
+            <div
+              className={`relative mt-10 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 ${entry.kind === "game" ? "aspect-[16/9]" : "aspect-[16/10]"}`}
+            >
               <Image
                 src={entry.image}
                 alt={`${entry.title} screenshot`}
@@ -135,6 +142,25 @@ export default async function EntryPage({ params }: { params: { slug: string } }
                 className="object-cover object-top"
               />
             </div>
+          )}
+
+          {entry.gallery && entry.gallery.length > 0 && (
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+              {entry.gallery.map((src, i) => (
+                <li
+                  key={src}
+                  className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50"
+                >
+                  <Image
+                    src={src}
+                    alt={`${entry.title} screenshot ${i + 2}`}
+                    fill
+                    sizes="(min-width: 1024px) 450px, 100vw"
+                    className="object-cover"
+                  />
+                </li>
+              ))}
+            </ul>
           )}
 
           {entry.highlights && (

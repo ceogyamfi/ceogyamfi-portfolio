@@ -10,6 +10,7 @@
 export type EntryKind =
   | "work"
   | "project"
+  | "game"
   | "award"
   | "press"
   | "film"
@@ -47,14 +48,18 @@ export interface Entry {
   summary: string;
   /** Bullet points — the talking points. Shown on the entry's page. */
   highlights?: string[];
+  /** Tighter bullets for the printable résumé; falls back to `highlights`. */
+  resumeHighlights?: string[];
   /** Headline numbers, shown as stat chips. */
   metrics?: EntryMetric[];
   /** Optional long-form story in Markdown/MDX. */
   body?: string;
   tags?: string[];
   links?: EntryLink[];
-  /** Path under /public, e.g. "/briefd.png". */
+  /** Path under /public, e.g. "/briefd.png". Used on cards and the entry page. */
   image?: string;
+  /** More images shown as a gallery on the entry page. */
+  gallery?: string[];
   /** YouTube, Google Drive, or Loom URL; embedded on the entry's page. */
   video?: string;
   /** Medium or format, e.g. "Short film". Shown in the film section. */
@@ -63,5 +68,7 @@ export interface Entry {
   status?: string;
   /** Surfaces the entry in the home page highlights. */
   featured?: boolean;
+  /** Unfinished / shelved work: kept on record, but shown apart from active work. */
+  archived?: boolean;
   group?: InvolvementGroup;
 }

@@ -39,9 +39,12 @@ export default function ProjectCard({ entry }: { entry: Entry }) {
             <KindIcon kind={entry.kind} />
           </div>
         )}
-        {entry.end === "present" && (
-          <Tag tone="teal" className="absolute right-3 top-3">
-            Active
+        {(entry.archived || entry.status || entry.end === "present") && (
+          <Tag
+            tone={entry.archived ? "neutral" : "teal"}
+            className="absolute right-3 top-3 border border-white/60 shadow-sm"
+          >
+            {entry.archived ? "Archived" : (entry.status ?? "Active")}
           </Tag>
         )}
       </div>

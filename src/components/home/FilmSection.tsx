@@ -50,7 +50,7 @@ export default function FilmSection() {
 
         <div className="order-1 lg:order-2">
           <SectionHeading
-            index="04"
+            index="05"
             eyebrow="Film & creative"
             title={["On camera.", "A different kind of story."]}
           />
